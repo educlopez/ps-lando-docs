@@ -252,11 +252,11 @@ function LlmsTxtIllustration() {
               AI tools fetched 1,248 routes in the last 24h:
             </p>
             <ul className="list-disc space-y-1 pl-3.5 text-fd-muted-foreground">
-              <li>
+              <li className="whitespace-nowrap">
                 <span className="font-medium text-fd-foreground">
-                  Top consumer:
+                  Top:
                 </span>{' '}
-                ChatGPT 612 · Claude 340 · Cursor 210
+                ChatGPT 612 · Claude 340 · Grok{'\u00A0'}Build{'\u00A0'}210
               </li>
               <li>
                 <span className="font-medium text-fd-foreground">
