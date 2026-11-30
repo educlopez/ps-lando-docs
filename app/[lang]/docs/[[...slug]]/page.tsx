@@ -11,7 +11,7 @@ import { notFound } from 'next/navigation';
 import { getMDXComponents } from '@/components/mdx';
 import type { Metadata } from 'next';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
-import { gitConfig } from '@/lib/shared';
+import { docsRepoUrl, gitConfig } from '@/lib/shared';
 
 export default async function Page(props: PageProps<'/[lang]/docs/[[...slug]]'>) {
   const params = await props.params;
@@ -29,7 +29,7 @@ export default async function Page(props: PageProps<'/[lang]/docs/[[...slug]]'>)
         <MarkdownCopyButton markdownUrl={markdownUrl} />
         <ViewOptionsPopover
           markdownUrl={markdownUrl}
-          githubUrl={`https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/content/docs/${page.path}`}
+          githubUrl={`${docsRepoUrl}/blob/${gitConfig.branch}/content/docs/${page.path}`}
         />
       </div>
       <DocsBody>
@@ -47,6 +47,9 @@ export default async function Page(props: PageProps<'/[lang]/docs/[[...slug]]'>)
 export async function generateStaticParams() {
   return source.generateParams('slug', 'lang');
 }
+
+/** Unknown docs slugs 404 via app/[lang]/not-found.tsx instead of a runtime page. */
+export const dynamicParams = false;
 
 export async function generateMetadata(
   props: PageProps<'/[lang]/docs/[[...slug]]'>,
@@ -72,6 +75,8 @@ export async function generateMetadata(
       title: page.data.title,
       description: page.data.description,
       url: page.url,
+      locale: params.lang === 'es' ? 'es_ES' : 'en_US',
+      alternateLocale: params.lang === 'es' ? ['en_US'] : ['es_ES'],
       images: image,
     },
     twitter: {

@@ -1,6 +1,6 @@
 # ps-lando-docs
 
-Documentation site for [`ps-lando`](https://github.com/educlopez/ps-lando) — the CLI for spinning up PrestaShop + Panda + Easy Builder sandboxes locally.
+Documentation site for [`ps-lando`](https://ps-lando.educalvolopez.com) — the CLI for spinning up PrestaShop + Panda + Easy Builder sandboxes locally.
 
 Live: <https://ps-lando.educalvolopez.com>
 

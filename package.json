@@ -5,10 +5,12 @@
   "packageManager": "pnpm@11.1.2",
   "description": "Documentation site for ps-lando",
   "scripts": {
+    "prebuild": "node scripts/gen-valid-routes.mjs",
     "build": "next build",
-    "dev": "next dev",
+    "dev": "node scripts/gen-valid-routes.mjs && next dev",
     "start": "next start",
-    "types:check": "fumadocs-mdx && next typegen && tsc --noEmit"
+    "types:check": "node scripts/gen-valid-routes.mjs && fumadocs-mdx && next typegen && tsc --noEmit",
+    "test:smoke-404": "node scripts/smoke-404.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

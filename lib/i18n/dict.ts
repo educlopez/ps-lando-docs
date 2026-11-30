@@ -101,9 +101,7 @@ type FooterCopy = {
     flags: string;
     recipesCatalog: string;
     compatibility: string;
-    github: string;
     npmPackage: string;
-    reportIssue: string;
     changelog: string;
   };
   copyright: string;
@@ -155,10 +153,17 @@ type LangSwitcherCopy = {
   es: string;
 };
 
+type NotFoundCopy = {
+  title: string;
+  body: string;
+  cta: string;
+};
+
 export type Dict = {
   announcement: AnnouncementCopy;
   nav: NavCopy;
   langSwitcher: LangSwitcherCopy;
+  notFound: NotFoundCopy;
   hero: HeroCopy;
   bento: BentoCopy;
   llmSection: LlmCopy;
@@ -192,6 +197,11 @@ export const dict: Record<Locale, Dict> = {
       en: 'EN',
       es: 'ES',
     },
+    notFound: {
+      title: 'Page not found',
+      body: 'This URL is not part of the site.',
+      cta: 'Back to home',
+    },
     hero: {
       pill: 'New · v1.0 zero-config, open to any theme',
       titleLine1: 'Local PrestaShop sandboxes,',
@@ -199,7 +209,7 @@ export const dict: Record<Locale, Dict> = {
       description:
         'Drop any theme zip, run one command, and you have a working PrestaShop 8 or 9 store in 6 minutes — zero-config, no wizard, no manual SQL.',
       ctaPrimary: 'Get started',
-      ctaSecondary: 'View on GitHub',
+      ctaSecondary: 'View on npm',
       tabs: { docs: 'Docs', install: 'Install', diagnose: 'Diagnose' },
     },
     bento: {
@@ -322,7 +332,7 @@ export const dict: Record<Locale, Dict> = {
       heading: 'Ready to drop the wizard?',
       body: 'Read the docs, run one command, have a working PrestaShop sandbox in front of you before your second coffee.',
       ctaPrimary: 'Get started',
-      ctaSecondary: 'Star on GitHub',
+      ctaSecondary: 'View on npm',
     },
     footer: {
       tagline:
@@ -341,9 +351,7 @@ export const dict: Record<Locale, Dict> = {
         flags: 'Flags',
         recipesCatalog: 'Recipes catalog',
         compatibility: 'Compatibility',
-        github: 'GitHub',
         npmPackage: 'npm package',
-        reportIssue: 'Report an issue',
         changelog: 'Changelog',
       },
       copyright: '© 2026 educlopez. MIT licensed.',
@@ -413,6 +421,11 @@ export const dict: Record<Locale, Dict> = {
       en: 'EN',
       es: 'ES',
     },
+    notFound: {
+      title: 'Página no encontrada',
+      body: 'Esta URL no forma parte del sitio.',
+      cta: 'Volver al inicio',
+    },
     hero: {
       pill: 'Nuevo · v1.0 zero-config, abierto a cualquier tema',
       titleLine1: 'Sandboxes de PrestaShop locales,',
@@ -420,7 +433,7 @@ export const dict: Record<Locale, Dict> = {
       description:
         'Suelta cualquier zip de tema, ejecuta un comando y tienes una tienda PrestaShop 8 o 9 funcionando en 6 minutos — zero-config, sin asistente, sin SQL a mano.',
       ctaPrimary: 'Empezar',
-      ctaSecondary: 'Ver en GitHub',
+      ctaSecondary: 'Ver en npm',
       tabs: { docs: 'Docs', install: 'Instalar', diagnose: 'Diagnóstico' },
     },
     bento: {
@@ -544,7 +557,7 @@ export const dict: Record<Locale, Dict> = {
       heading: '¿Listo para soltar el asistente?',
       body: 'Lee la documentación, ejecuta un comando y ten un sandbox de PrestaShop funcionando antes de tu segundo café.',
       ctaPrimary: 'Empezar',
-      ctaSecondary: 'Star en GitHub',
+      ctaSecondary: 'Ver en npm',
     },
     footer: {
       tagline:
@@ -563,9 +576,7 @@ export const dict: Record<Locale, Dict> = {
         flags: 'Flags',
         recipesCatalog: 'Catálogo de recipes',
         compatibility: 'Compatibilidad',
-        github: 'GitHub',
         npmPackage: 'Paquete npm',
-        reportIssue: 'Reportar un issue',
         changelog: 'Changelog',
       },
       copyright: '© 2026 educlopez. Licencia MIT.',
