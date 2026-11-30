@@ -19,7 +19,6 @@ import {
   Server,
   Package,
   Search,
-  Github,
   Hash,
   ChevronRight,
 } from 'lucide-react';
@@ -144,15 +143,6 @@ function DocsPane() {
             <span>Search…</span>
             <span className="ml-auto text-[9.5px] font-mono px-1 py-0.5 rounded bg-fd-card ring-1 ring-border-illustration">⌘K</span>
           </div>
-          <button
-            className="size-7 rounded-md ring-1 ring-border-illustration flex items-center justify-center shadow-sm shadow-black/[0.04]"
-            style={{
-              backgroundImage:
-                'linear-gradient(to bottom, var(--color-fd-card), var(--color-fd-background))',
-            }}
-          >
-            <Github className="size-3.5 text-fd-muted-foreground" />
-          </button>
         </div>
       </div>
 

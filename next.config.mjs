@@ -5,6 +5,11 @@ const withMDX = createMDX();
 /** @type {import('next').NextConfig} */
 const config = {
   reactStrictMode: true,
+  experimental: {
+    // Unmatched URLs skip app/[lang]/layout.tsx; global-not-found.tsx supplies
+    // the document shell so 404s still have <html> and <body>.
+    globalNotFound: true,
+  },
   images: {
     remotePatterns: [
       {

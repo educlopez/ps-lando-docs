@@ -72,6 +72,8 @@ export async function generateMetadata(
       title: page.data.title,
       description: page.data.description,
       url: page.url,
+      locale: params.lang === 'es' ? 'es_ES' : 'en_US',
+      alternateLocale: params.lang === 'es' ? ['en_US'] : ['es_ES'],
       images: image,
     },
     twitter: {

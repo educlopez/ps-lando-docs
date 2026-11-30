@@ -91,6 +91,26 @@ function negotiateAcceptLanguage(request: NextRequest): NextResponse | null {
   return res;
 }
 
+function document404(lang: 'en' | 'es'): NextResponse {
+  const home = lang === 'es' ? '/es' : '/';
+  const html = `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Page not found</title></head><body><main><h1>Page not found</h1><p><a href="${home}">Back to home</a></p></main></body></html>`;
+  return new NextResponse(html, {
+    status: 404,
+    headers: { 'content-type': 'text/html; charset=utf-8' },
+  });
+}
+
+/** Home (`/` or `/es`) and docs (`/docs/...`, `/es/docs/...`) are the only page trees. */
+function isKnownAppPath(pathname: string): boolean {
+  const parts = pathname.split('/').filter(Boolean);
+  if (parts.length === 0) return true;
+  if (isLocale(parts[0])) {
+    if (parts.length === 1) return true;
+    return parts[1] === 'docs';
+  }
+  return parts[0] === 'docs';
+}
+
 export default function proxy(request: NextRequest, event: NextFetchEvent) {
   // 1. Markdown content negotiation runs FIRST so .mdx URLs and
   //    Accept: text/markdown clients still hit the raw content route.
@@ -111,11 +131,19 @@ export default function proxy(request: NextRequest, event: NextFetchEvent) {
     return NextResponse.next();
   }
 
-  // 3. Accept-Language detection (first visit only).
+  // 3. Unknown paths (not home, not /docs) — return a complete 404 document
+  //    here. A page-level notFound() under app/[lang] emits Next's
+  //    `__next_error__` HTML shell, which has no lang attribute.
+  if (!isKnownAppPath(request.nextUrl.pathname)) {
+    const first = request.nextUrl.pathname.split('/').filter(Boolean)[0];
+    return document404(isLocale(first) ? first : 'en');
+  }
+
+  // 4. Accept-Language detection (first visit only).
   const negotiated = negotiateAcceptLanguage(request);
   if (negotiated) return negotiated;
 
-  // 4. Hand off to Fumadocs' i18n middleware. With hideLocale:
+  // 5. Hand off to Fumadocs' i18n middleware. With hideLocale:
   //    'default-locale', /docs is rewritten internally to /en/docs and
   //    /es/docs serves ES.
   return i18nProxy(request, event);
