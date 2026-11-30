@@ -14,7 +14,6 @@ import { AnimateText, Reveal } from '@/components/animate-text';
 import {
   appName,
   author,
-  description,
   npmUrl,
   siteUrl,
   tagline,
@@ -60,6 +59,7 @@ export default async function HomePage(props: PageProps<'/[lang]'>) {
 /* -------------------------------------------------------------------------- */
 
 function StructuredData({ locale }: { locale: Locale }) {
+  const t = getDict(locale);
   const homeUrl = locale === 'en' ? siteUrl : `${siteUrl}/${locale}`;
   const inLanguage = locale === 'en' ? 'en-US' : 'es-ES';
 
@@ -67,7 +67,8 @@ function StructuredData({ locale }: { locale: Locale }) {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: appName,
-    description,
+    description: t.metaDescription,
+    inLanguage,
     url: siteUrl,
     applicationCategory: 'DeveloperApplication',
     operatingSystem: 'macOS, Linux, Windows',
@@ -86,7 +87,7 @@ function StructuredData({ locale }: { locale: Locale }) {
   const website = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: `${appName} — ${tagline}`,
+    name: `${appName} — ${locale === 'es' ? 'Sandboxes locales de PrestaShop en 6 minutos' : tagline}`,
     url: homeUrl,
     inLanguage,
     publisher: {

@@ -153,10 +153,17 @@ type LangSwitcherCopy = {
   es: string;
 };
 
+type NotFoundCopy = {
+  title: string;
+  body: string;
+  cta: string;
+};
+
 export type Dict = {
   announcement: AnnouncementCopy;
   nav: NavCopy;
   langSwitcher: LangSwitcherCopy;
+  notFound: NotFoundCopy;
   hero: HeroCopy;
   bento: BentoCopy;
   llmSection: LlmCopy;
@@ -189,6 +196,11 @@ export const dict: Record<Locale, Dict> = {
       ariaLabel: 'Language',
       en: 'EN',
       es: 'ES',
+    },
+    notFound: {
+      title: 'Page not found',
+      body: 'This URL is not part of the site.',
+      cta: 'Back to home',
     },
     hero: {
       pill: 'New · v1.0 zero-config, open to any theme',
@@ -408,6 +420,11 @@ export const dict: Record<Locale, Dict> = {
       ariaLabel: 'Idioma',
       en: 'EN',
       es: 'ES',
+    },
+    notFound: {
+      title: 'Página no encontrada',
+      body: 'Esta URL no forma parte del sitio.',
+      cta: 'Volver al inicio',
     },
     hero: {
       pill: 'Nuevo · v1.0 zero-config, abierto a cualquier tema',

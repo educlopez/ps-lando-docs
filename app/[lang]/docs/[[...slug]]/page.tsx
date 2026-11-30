@@ -48,6 +48,9 @@ export async function generateStaticParams() {
   return source.generateParams('slug', 'lang');
 }
 
+/** Unknown docs slugs 404 via app/[lang]/not-found.tsx instead of a runtime page. */
+export const dynamicParams = false;
+
 export async function generateMetadata(
   props: PageProps<'/[lang]/docs/[[...slug]]'>,
 ): Promise<Metadata> {

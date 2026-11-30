@@ -3,6 +3,7 @@ import { isMarkdownPreferred, rewritePath } from 'fumadocs-core/negotiation';
 import { createI18nMiddleware } from 'fumadocs-core/i18n/middleware';
 import { docsContentRoute, docsRoute } from '@/lib/shared';
 import { i18n, isLocale } from '@/lib/i18n';
+import { isValidPagePath } from '@/lib/valid-routes';
 
 const { rewrite: rewriteDocs } = rewritePath(
   `${docsRoute}{/*path}`,
@@ -15,12 +16,15 @@ const { rewrite: rewriteSuffix } = rewritePath(
 
 const i18nProxy = createI18nMiddleware(i18n);
 const LOCALE_COOKIE = 'FD_LOCALE';
+const RENDER_404_HEADER = 'x-ps-lando-404';
 
 /**
  * Paths that should NOT go through the i18n middleware.
  * These are locale-agnostic API / asset routes, including Next.js
  * metadata file conventions (manifest, opengraph-image, etc.) which
  * must resolve at the root, not under /[lang]/.
+ *
+ * Keep this list exact (or a real directory prefix like /_next/, /api/).
  */
 const I18N_BYPASS_PREFIXES = [
   '/api/',
@@ -29,33 +33,31 @@ const I18N_BYPASS_PREFIXES = [
   '/llms.mdx/',
   '/og/',
   '/_next/',
-  '/favicon',
+];
+
+const I18N_BYPASS_EXACT = new Set([
+  '/favicon.ico',
   '/icon',
+  '/icon.svg',
   '/apple-icon',
   '/opengraph-image',
   '/twitter-image',
   '/manifest.webmanifest',
   '/sitemap.xml',
   '/robots.txt',
-];
-
-/**
- * File-extension regex for static assets that should bypass i18n
- * (anything with a dot followed by 2-5 lowercase chars at the end of the
- * pathname). Covers /clouds.webp, /og.png, /robots.txt, etc. without
- * having to list each one individually.
- */
-const ASSET_EXT_RE = /\.[a-z0-9]{2,5}$/i;
+  '/clouds.webp',
+]);
 
 function isBypassedFromI18n(pathname: string): boolean {
-  if (
-    I18N_BYPASS_PREFIXES.some(
-      (p) => pathname === p || pathname.startsWith(p),
-    )
-  ) {
-    return true;
-  }
-  return ASSET_EXT_RE.test(pathname);
+  if (I18N_BYPASS_EXACT.has(pathname)) return true;
+  return I18N_BYPASS_PREFIXES.some(
+    (p) => pathname === p || pathname.startsWith(p),
+  );
+}
+
+function localeFromPath(pathname: string): 'en' | 'es' {
+  const first = pathname.split('/').filter(Boolean)[0];
+  return isLocale(first) ? first : 'en';
 }
 
 /**
@@ -91,27 +93,41 @@ function negotiateAcceptLanguage(request: NextRequest): NextResponse | null {
   return res;
 }
 
-function document404(lang: 'en' | 'es'): NextResponse {
-  const home = lang === 'es' ? '/es' : '/';
-  const html = `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Page not found</title></head><body><main><h1>Page not found</h1><p><a href="${home}">Back to home</a></p></main></body></html>`;
+/**
+ * Next 16.4.5 `notFound()` under [lang] returns the `__next_error__` shell,
+ * and `NextResponse.rewrite(..., { status: 404 })` does not keep the status
+ * on the default locale. Fetch the [...rest] 404 document (HTTP 200) and
+ * re-emit it as 404 so crawlers see one robots meta and the right lang.
+ */
+async function document404FromApp(
+  request: NextRequest,
+  locale: 'en' | 'es',
+): Promise<NextResponse> {
+  const renderPath = locale === 'es' ? '/es/x' : '/x';
+  const headers = new Headers();
+  headers.set(RENDER_404_HEADER, '1');
+  headers.set('accept', 'text/html');
+  const cookie = request.headers.get('cookie');
+  if (cookie) headers.set('cookie', cookie);
+
+  let url = new URL(renderPath, request.url);
+  let res = await fetch(url, { headers, redirect: 'manual' });
+  if (res.status >= 300 && res.status < 400) {
+    const location = res.headers.get('location');
+    if (location) {
+      url = new URL(location, url);
+      res = await fetch(url, { headers, redirect: 'manual' });
+    }
+  }
+
+  const html = await res.text();
   return new NextResponse(html, {
     status: 404,
     headers: { 'content-type': 'text/html; charset=utf-8' },
   });
 }
 
-/** Home (`/` or `/es`) and docs (`/docs/...`, `/es/docs/...`) are the only page trees. */
-function isKnownAppPath(pathname: string): boolean {
-  const parts = pathname.split('/').filter(Boolean);
-  if (parts.length === 0) return true;
-  if (isLocale(parts[0])) {
-    if (parts.length === 1) return true;
-    return parts[1] === 'docs';
-  }
-  return parts[0] === 'docs';
-}
-
-export default function proxy(request: NextRequest, event: NextFetchEvent) {
+export default async function proxy(request: NextRequest, event: NextFetchEvent) {
   // 1. Markdown content negotiation runs FIRST so .mdx URLs and
   //    Accept: text/markdown clients still hit the raw content route.
   const result = rewriteSuffix(request.nextUrl.pathname);
@@ -126,22 +142,25 @@ export default function proxy(request: NextRequest, event: NextFetchEvent) {
     }
   }
 
-  // 2. Skip i18n for API / asset routes.
+  // 2. Skip i18n for API / known asset routes. Unknown files (e.g. /foo.webp)
+  //    fall through to the locale 404 document.
   if (isBypassedFromI18n(request.nextUrl.pathname)) {
     return NextResponse.next();
   }
 
-  // 3. Unknown paths (not home, not /docs) — return a complete 404 document
-  //    here. A page-level notFound() under app/[lang] emits Next's
-  //    `__next_error__` HTML shell, which has no lang attribute.
-  if (!isKnownAppPath(request.nextUrl.pathname)) {
-    const first = request.nextUrl.pathname.split('/').filter(Boolean)[0];
-    return document404(isLocale(first) ? first : 'en');
+  // Inner render of the 404 document — do not loop.
+  if (request.headers.get(RENDER_404_HEADER) === '1') {
+    return i18nProxy(request, event);
   }
 
-  // 4. Accept-Language detection (first visit only).
+  // 3. Accept-Language detection (first visit only).
   const negotiated = negotiateAcceptLanguage(request);
   if (negotiated) return negotiated;
+
+  // 4. Unknown paths (including unknown docs slugs) — styled locale 404.
+  if (!isValidPagePath(request.nextUrl.pathname)) {
+    return document404FromApp(request, localeFromPath(request.nextUrl.pathname));
+  }
 
   // 5. Hand off to Fumadocs' i18n middleware. With hideLocale:
   //    'default-locale', /docs is rewritten internally to /en/docs and
