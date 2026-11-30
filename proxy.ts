@@ -3,7 +3,11 @@ import { isMarkdownPreferred, rewritePath } from 'fumadocs-core/negotiation';
 import { createI18nMiddleware } from 'fumadocs-core/i18n/middleware';
 import { docsContentRoute, docsRoute } from '@/lib/shared';
 import { i18n, isLocale } from '@/lib/i18n';
-import { isValidPagePath } from '@/lib/valid-routes';
+import {
+  isDefaultLocalePrefix,
+  isValidPagePath,
+  pathWithoutDefaultLocalePrefix,
+} from '@/lib/valid-routes';
 
 const { rewrite: rewriteDocs } = rewritePath(
   `${docsRoute}{/*path}`,
@@ -157,12 +161,24 @@ export default async function proxy(request: NextRequest, event: NextFetchEvent)
   const negotiated = negotiateAcceptLanguage(request);
   if (negotiated) return negotiated;
 
-  // 4. Unknown paths (including unknown docs slugs) — styled locale 404.
-  if (!isValidPagePath(request.nextUrl.pathname)) {
-    return document404FromApp(request, localeFromPath(request.nextUrl.pathname));
+  const pathname = request.nextUrl.pathname;
+
+  // 4. hideLocale: 'default-locale' — `/en` and `/en/...` must reach
+  //    i18nProxy so valid pages 307 to the prefix-free URL. 404 only when
+  //    the destination without `/en` is not a known page.
+  if (isDefaultLocalePrefix(pathname)) {
+    if (isValidPagePath(pathWithoutDefaultLocalePrefix(pathname))) {
+      return i18nProxy(request, event);
+    }
+    return document404FromApp(request, 'en');
   }
 
-  // 5. Hand off to Fumadocs' i18n middleware. With hideLocale:
+  // 5. Unknown paths (including unknown docs slugs) — styled locale 404.
+  if (!isValidPagePath(pathname)) {
+    return document404FromApp(request, localeFromPath(pathname));
+  }
+
+  // 6. Hand off to Fumadocs' i18n middleware. With hideLocale:
   //    'default-locale', /docs is rewritten internally to /en/docs and
   //    /es/docs serves ES.
   return i18nProxy(request, event);

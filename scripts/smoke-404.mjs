@@ -28,6 +28,13 @@ const CASES = [
   { path: '/foo.webp', lang: 'en', title: EN_TITLE },
 ];
 
+/** hideLocale: default-locale — prefix-free EN URLs, 307 from /en/... */
+const REDIRECTS = [
+  { path: '/en', location: '/' },
+  { path: '/en/docs', location: '/docs' },
+  { path: '/en/docs/changelog', location: '/docs/changelog' },
+];
+
 function countRobotsMeta(html) {
   const matches = html.matchAll(
     /<meta\b[^>]*\bname=["']robots["'][^>]*>/gi,
@@ -93,6 +100,24 @@ async function checkCase(base, c) {
     return false;
   }
   ok(`${c.path}  ${res.status}  lang=${lang}  robots=${robots}`);
+  return true;
+}
+
+async function checkRedirect(base, c) {
+  const url = new URL(c.path, base).href;
+  const res = await fetch(url, { redirect: 'manual' });
+  const loc = res.headers.get('location');
+  const locPath = loc ? new URL(loc, base).pathname.replace(/\/$/, '') || '/' : null;
+  const want = c.location.replace(/\/$/, '') || '/';
+  if (res.status !== 307 && res.status !== 308) {
+    fail(`${c.path} — status ${res.status} (want 307)`);
+    return false;
+  }
+  if (locPath !== want) {
+    fail(`${c.path} — Location ${JSON.stringify(loc)} (want ${c.location})`);
+    return false;
+  }
+  ok(`${c.path}  ${res.status}  Location=${locPath}`);
   return true;
 }
 
@@ -178,6 +203,9 @@ async function withServer(run) {
 async function main() {
   let failed = 0;
   await withServer(async (base) => {
+    for (const c of REDIRECTS) {
+      if (!(await checkRedirect(base, c))) failed += 1;
+    }
     for (const c of CASES) {
       if (!(await checkCase(base, c))) failed += 1;
     }
