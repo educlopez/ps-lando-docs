@@ -251,7 +251,7 @@ export const dict: Record<Locale, Dict> = {
         eyebrow: 'LLM ready',
         title: 'llms.txt, generated for you.',
         caption:
-          'Every page indexed in llms.txt and llms-full.txt so Claude, Cursor and ChatGPT read your docs natively.',
+          'Every page indexed in llms.txt and llms-full.txt so Claude, Grok Build and ChatGPT read your docs natively.',
       },
     },
     llmSection: {
@@ -260,7 +260,7 @@ export const dict: Record<Locale, Dict> = {
       llmsTxt: {
         eyebrow: 'llms.txt',
         title: 'Indexed for AI tools by default.',
-        body: 'Every page goes into llms.txt and llms-full.txt — Claude, ChatGPT and Cursor read your docs natively, no extra setup.',
+        body: 'Every page goes into llms.txt and llms-full.txt — Claude, ChatGPT and Grok Build read your docs natively, no extra setup.',
         cta: 'How llms.txt works',
       },
       hooks: {
@@ -475,7 +475,7 @@ export const dict: Record<Locale, Dict> = {
         eyebrow: 'LLM ready',
         title: 'llms.txt, generado automáticamente.',
         caption:
-          'Cada página indexada en llms.txt y llms-full.txt para que Claude, Cursor y ChatGPT lean tus docs nativamente.',
+          'Cada página indexada en llms.txt y llms-full.txt para que Claude, Grok Build y ChatGPT lean tus docs nativamente.',
       },
     },
     llmSection: {
@@ -484,7 +484,7 @@ export const dict: Record<Locale, Dict> = {
       llmsTxt: {
         eyebrow: 'llms.txt',
         title: 'Indexado para herramientas de IA por defecto.',
-        body: 'Cada página entra en llms.txt y llms-full.txt — Claude, ChatGPT y Cursor leen tu documentación de forma nativa, sin setup extra.',
+        body: 'Cada página entra en llms.txt y llms-full.txt — Claude, ChatGPT y Grok Build leen tu documentación de forma nativa, sin setup extra.',
         cta: 'Cómo funciona llms.txt',
       },
       hooks: {

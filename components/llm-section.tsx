@@ -256,7 +256,7 @@ function LlmsTxtIllustration() {
                 <span className="font-medium text-fd-foreground">
                   Top consumer:
                 </span>{' '}
-                ChatGPT 612 · Claude 340 · Cursor 210
+                ChatGPT 612 · Claude 340 · Grok Build 210
               </li>
               <li>
                 <span className="font-medium text-fd-foreground">
