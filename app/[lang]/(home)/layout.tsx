@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import { ArrowRight, Github } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { BirdIcon } from '@/components/brand-icons';
-import { githubUrl, npmUrl } from '@/lib/shared';
+import { npmUrl } from '@/lib/shared';
 import { getDict } from '@/lib/i18n/dict';
 import type { Locale } from '@/lib/i18n';
 import { LangSwitcher } from '@/components/lang-switcher';
@@ -105,14 +105,12 @@ function MarketingNav({
           >
             {nav.kb}
           </Link>
-          <a
-            href={`https://github.com/educlopez/ps-lando/blob/main/CHANGELOG.md`}
-            target="_blank"
-            rel="noreferrer"
+          <Link
+            href={`${docsBase}/changelog`}
             className="hover:text-fd-foreground transition"
           >
             {nav.changelog}
-          </a>
+          </Link>
         </nav>
 
         <div className="flex items-center gap-2">
@@ -122,15 +120,6 @@ function MarketingNav({
             ariaLabel={langSwitcher.ariaLabel}
           />
           <ThemeToggle ariaLabel={nav.themeToggleAriaLabel ?? 'Toggle theme'} />
-          <a
-            href={githubUrl}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="GitHub"
-            className="size-9 inline-flex items-center justify-center rounded-md border border-fd-border hover:border-fd-primary/40 hover:bg-fd-accent transition"
-          >
-            <Github className="size-4" />
-          </a>
           <a
             href={npmUrl}
             target="_blank"

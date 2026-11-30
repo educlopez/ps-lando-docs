@@ -1,5 +1,5 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
-import { appName, githubUrl } from './shared';
+import { appName } from './shared';
 import { getDict } from './i18n/dict';
 import type { Locale } from './i18n';
 import { LangSwitcher } from '@/components/lang-switcher';
@@ -26,7 +26,6 @@ export function baseOptions(locale: Locale = 'en'): BaseLayoutProps {
         </div>
       ),
     },
-    githubUrl,
     links: [
       {
         text: t.nav.docs,

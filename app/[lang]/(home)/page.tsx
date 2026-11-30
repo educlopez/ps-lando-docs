@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, Github, Quote } from 'lucide-react';
+import { ArrowRight, Quote } from 'lucide-react';
 import { BirdIcon } from '@/components/brand-icons';
 import { HeroShowcase } from '@/components/hero-showcase';
 import { CompatMatrix } from '@/components/visuals';
@@ -15,7 +15,6 @@ import {
   appName,
   author,
   description,
-  githubUrl,
   npmUrl,
   siteUrl,
   tagline,
@@ -75,7 +74,6 @@ function StructuredData({ locale }: { locale: Locale }) {
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     softwareVersion: '0.6.0',
     downloadUrl: npmUrl,
-    codeRepository: githubUrl,
     license: 'https://opensource.org/licenses/MIT',
     author: {
       '@type': 'Person',
@@ -172,12 +170,11 @@ function Hero({ t, docsBase }: { t: Dict; docsBase: string }) {
                   <ArrowRight className="size-4" />
                 </Link>
                 <a
-                  href={githubUrl}
+                  href={npmUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center justify-center gap-2 h-9 px-4 rounded-md text-sm font-medium bg-fd-card ring-1 ring-fd-border shadow-sm shadow-black/10 hover:bg-fd-accent hover:ring-fd-primary/40 transition-all"
                 >
-                  <Github className="size-4" />
                   {t.hero.ctaSecondary}
                 </a>
               </div>
@@ -367,12 +364,11 @@ function FinalCTA({ t, docsBase }: { t: Dict; docsBase: string }) {
             <ArrowRight className="size-4" />
           </Link>
           <a
-            href={githubUrl}
+            href={npmUrl}
             target="_blank"
             rel="noreferrer"
             className="px-6 py-3 rounded-md border border-fd-border bg-fd-background/70 backdrop-blur hover:border-fd-primary/40 hover:bg-fd-accent transition inline-flex items-center gap-2"
           >
-            <Github className="size-4" />
             {t.finalCta.ctaSecondary}
           </a>
         </div>
@@ -440,19 +436,10 @@ function Footer({ t, docsBase }: { t: Dict; docsBase: string }) {
         </FooterColumn>
 
         <FooterColumn title={t.footer.community}>
-          <FooterLink href={githubUrl} external>
-            {t.footer.links.github}
-          </FooterLink>
           <FooterLink href="https://www.npmjs.com/package/ps-lando" external>
             {t.footer.links.npmPackage}
           </FooterLink>
-          <FooterLink href={`${githubUrl}/issues`} external>
-            {t.footer.links.reportIssue}
-          </FooterLink>
-          <FooterLink
-            href={`${githubUrl}/blob/main/CHANGELOG.md`}
-            external
-          >
+          <FooterLink href={`${docsBase}/changelog`}>
             {t.footer.links.changelog}
           </FooterLink>
         </FooterColumn>

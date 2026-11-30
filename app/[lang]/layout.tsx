@@ -1,8 +1,10 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
+import { RootProvider } from 'fumadocs-ui/provider/next';
+import { Analytics } from '@vercel/analytics/next';
 import { isLocale, type Locale } from '@/lib/i18n';
-import { HtmlLangSync } from '@/components/html-lang-sync';
 import { appName, description, tagline } from '@/lib/shared';
+import { htmlFontClassName } from '@/lib/fonts';
 
 /**
  * Per-locale copy used to override the root <title>/<description> so that
@@ -65,8 +67,8 @@ export async function generateMetadata(
 
 /**
  * Per-locale layout. Validates the [lang] segment, refuses anything
- * that isn't `en` or `es`, and syncs the document's `lang` attribute
- * so screen readers and translation tools pick the right pronunciation.
+ * that isn't `en` or `es`, and sets `<html lang>` from the route param so
+ * crawlers and screen readers see the same locale as hreflang.
  */
 export default async function LocaleLayout({
   params,
@@ -76,10 +78,16 @@ export default async function LocaleLayout({
   if (!isLocale(lang)) notFound();
 
   return (
-    <>
-      <HtmlLangSync lang={lang} />
-      {children}
-    </>
+    <html
+      lang={lang}
+      className={htmlFontClassName}
+      suppressHydrationWarning
+    >
+      <body className="flex flex-col min-h-screen font-sans antialiased">
+        <RootProvider>{children}</RootProvider>
+        <Analytics />
+      </body>
+    </html>
   );
 }
 

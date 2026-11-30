@@ -29,13 +29,13 @@ export const docsRoute = '/docs';
 export const docsImageRoute = '/og/docs';
 export const docsContentRoute = '/llms.mdx/docs';
 
+/** Public GitHub repo for this documentation site (the CLI repo is private). */
 export const gitConfig = {
   user: 'educlopez',
-  repo: 'ps-lando',
+  repo: 'ps-lando-docs',
   branch: 'main',
 };
 
 export const npmPackage = 'ps-lando';
 export const npmUrl = `https://www.npmjs.com/package/${npmPackage}`;
-export const githubUrl = `https://github.com/${gitConfig.user}/${gitConfig.repo}`;
-export const docsRepoUrl = `https://github.com/${gitConfig.user}/ps-lando-docs`;
+export const docsRepoUrl = `https://github.com/${gitConfig.user}/${gitConfig.repo}`;
