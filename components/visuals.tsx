@@ -360,6 +360,7 @@ export function CompatMatrix() {
     { v: 'PS 8.2.x', php: 'PHP 8.1', state: 'tested' as const },
     { v: 'PS 9.0.x', php: 'PHP 8.4', state: 'expected' as const },
     { v: 'PS 9.1.x', php: 'PHP 8.5', state: 'tested' as const },
+    { v: 'PS 9.2.x', php: 'PHP 8.5', state: 'tested' as const },
   ];
 
   return (

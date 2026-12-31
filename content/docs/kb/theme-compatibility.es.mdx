@@ -13,9 +13,9 @@ description: Temas validados que dejan un sandbox funcionando out of the box, y 
 
 | Tema | Versión | Origen | Front HTTP | Módulos activos | Notas |
 |---|---|---|---|---|---|
-| **Panda** | 2.9.2 | Cinetic (comercial) | ✅ 200 | 55 / 56 | Byte-equivalente al flujo hard-coded de v0.6. El preset `panda` incluido se vincula automáticamente. |
+| **Panda** | 2.9.2 | SunnyToo (comercial) | ✅ 200 | 55 / 56 | Byte-equivalente al flujo hard-coded de v0.6. El preset `panda` incluido se vincula automáticamente. |
 | **Leo Classic** | 2025 | Leo Themes (comercial) | ✅ 200 | 1 / 1 | Deploy genérico. Sin preset. |
-| **Hummingbird** | incluido | core PrestaShop | ✅ 200 | n/a | La flag `--hummingbird-build` se encarga del compile de assets. |
+| **Hummingbird** | incluido | core PrestaShop | ✅ 200 | n/a | La flag `--hummingbird-build` se encarga del compile de assets. También 200 en PS 9.2.2, ya compilado. |
 | **Falcon** | 3.1.2 | Leo Themes (2023, comercial) | ⚠ 500 | n/a | El tema apunta a PS 8.x. La incompatibilidad con PS 9.1 emerge tras el deploy — ver el caveat abajo. |
 
 Para el smoke baseline se usó `pslando create -y --no-install-modules`; la columna de módulos refleja lo que reporta `pslando install-modules` en una pasada explícita posterior.

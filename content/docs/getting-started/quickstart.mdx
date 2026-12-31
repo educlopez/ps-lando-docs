@@ -40,7 +40,7 @@ npx ps-lando@latest create
 
 You'll get a few prompts:
 
-- **PrestaShop version** — pick the latest (currently 9.1.0). The list comes from the live `prestashop-versions.json` manifest, so you always see what's available.
+- **PrestaShop version** — pick the latest (currently 9.2.2). The list comes from the live `prestashop-versions.json` manifest, so you always see what's available.
 - **Project name** — defaults to the current folder name. This becomes the Lando app name + the `.lndo.site` domain.
 - **PHP version** — auto-suggested based on the PS version you picked. You can override.
 - **Modules to install** — by default all 56. Pick "Custom" to deselect groups (blog, easybuilder, social, marketing).
@@ -49,7 +49,7 @@ You'll get a few prompts:
 If you want to skip the wizard:
 
 ```bash
-npx ps-lando@latest create -y --ps-version 9.1.0
+npx ps-lando@latest create -y --ps-version 9.2.2
 ```
 
 ## 3. What happens during create
@@ -79,7 +79,7 @@ When `create` finishes, you'll see a summary box:
   Front:    http://my-shop.lndo.site/
   Admin:    http://my-shop.lndo.site/admin8a3kls9d/   ← randomized by PS
   Modules:  55/56 active, 1 installed-but-inactive: stupgrader
-  PS:       9.1.0
+  PS:       9.2.2
   Theme:    panda
 ```
 
