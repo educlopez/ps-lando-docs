@@ -5,6 +5,19 @@ description: Notable changes to ps-lando across releases.
 
 This page is the public changelog for the CLI. Entries follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.0.1] — 2026-12-31
+
+### Fixed
+
+- **Bundled recipes run when you install from npm.** In 1.0.0 they were skipped while `create` still said "applied".
+- **The closing summary counts the recipes that ran**, for example `Recipes: 3 of 5 applied (1 failed, 1 did not run)`.
+- **`demo-catalog-10` works on systems with decimal commas**, such as a Mac in Spanish, and ends with an error when a product cannot be created.
+- **`create --no-preset` works.** It used to stop with `cli.presets is not iterable`.
+
+### Changed
+
+- `demo-customer-with-orders` creates `demo@example.com`. A store seeded with 1.0.0 gets a second demo customer if you run the recipe again.
+
 ## [1.0.0] — 2026-04-27
 
 > Second release candidate. Wires the v1 generic detection / preset machinery into the runtime, fixes a stock-modules regression, and turns theme + module selection into explicit prompts. **Validated against Panda 2.9.2, Leo Classic, and Hummingbird** — see [Theme compatibility matrix](/docs/kb/theme-compatibility).
