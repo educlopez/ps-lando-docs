@@ -55,19 +55,9 @@ These are PrestaShop bugs (or quirks) that `ps-lando` mitigates so you don't hav
 - **Symfony admin-container cache races on parallel installs.** Two simultaneous `prestashop:module install` can collide rebuilding the cache. Mitigated since 0.4.2 with retry detection; bumped to 3 retries with backoff in 0.5.1. See [Symfony cache races](/docs/kb/symfony-cache-races).
 - **Schema drift PS 8.x → 9.x.** Tables / columns removed (`ps_product_lang.meta_keywords`, etc.), strict SQL mode enabled. Recipes account for this; documented in [Schema drift](/docs/kb/schema-drift-ps-8-9).
 
-## Known issues in ps-lando 1.0.0
+## Problems fixed in 1.0.1
 
-Found while testing PrestaShop 9.2.2. They affect every PrestaShop version.
-
-- **Bundled recipes do not run when installed from npm.** The published package has their `run.sh` without execute permission. `create` still prints "applied". Give them permission and run them again:
-
-  ```bash
-  chmod +x ~/.npm/_npx/*/node_modules/ps-lando/recipes/*/run.sh
-  npx ps-lando@1.0.0 hooks run spain-taxes
-  ```
-
-- **`demo-catalog-10` creates no products on systems that write decimals with a comma**, such as a Mac in Spanish. Run it with `LC_ALL=C` in front.
-- **`create --no-preset` stops with `cli.presets is not iterable`.** Leave the flag out: with no Panda zip in the folder, no preset is loaded.
+In 1.0.0 the bundled recipes did not run when installed from npm, `demo-catalog-10` failed on systems with decimal commas and `create --no-preset` stopped with an error. If you see any of these, check your version with `npx ps-lando --version` and use 1.0.1 or later. Details in the [changelog](/docs/changelog).
 
 ## Stack we test on
 

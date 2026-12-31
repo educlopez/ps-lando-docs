@@ -55,19 +55,9 @@ Estos son bugs (o rarezas) de PrestaShop que `ps-lando` mitiga para que no tenga
 - **Races de cache del contenedor admin de Symfony en installs paralelos.** Dos `prestashop:module install` simultáneos pueden colisionar reconstruyendo la cache. Mitigado desde 0.4.2 con detección de reintentos; subido a 3 reintentos con backoff en 0.5.1. Mira [Races de cache de Symfony](/docs/kb/symfony-cache-races).
 - **Schema drift PS 8.x → 9.x.** Tablas / columnas eliminadas (`ps_product_lang.meta_keywords`, etc.), modo SQL strict activado. Las recipes lo tienen en cuenta; documentado en [Schema drift](/docs/kb/schema-drift-ps-8-9).
 
-## Fallos conocidos de ps-lando 1.0.0
+## Fallos arreglados en la 1.0.1
 
-Encontrados al probar PrestaShop 9.2.2. Afectan a todas las versiones de PrestaShop.
-
-- **Las recipes incluidas no se ejecutan si instalas desde npm.** El paquete publicado trae sus `run.sh` sin permiso de ejecución, y aun así `create` dice "applied". Dales permiso y vuelve a lanzarlas:
-
-  ```bash
-  chmod +x ~/.npm/_npx/*/node_modules/ps-lando/recipes/*/run.sh
-  npx ps-lando@1.0.0 hooks run spain-taxes
-  ```
-
-- **`demo-catalog-10` no crea productos si tu sistema escribe los decimales con coma**, como un Mac en español. Lánzala con `LC_ALL=C` delante.
-- **`create --no-preset` se para con `cli.presets is not iterable`.** Quita la opción: sin un zip de Panda en la carpeta no se carga ningún preset.
+En la 1.0.0 las recipes incluidas no se ejecutaban al instalar desde npm, `demo-catalog-10` fallaba en sistemas con coma decimal y `create --no-preset` se paraba con un error. Si te pasa algo de esto, mira tu versión con `npx ps-lando --version` y usa la 1.0.1 o posterior. Detalles en el [changelog](/docs/changelog).
 
 ## Stack en el que probamos
 
