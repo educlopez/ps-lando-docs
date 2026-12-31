@@ -64,13 +64,13 @@ The PS 8.2.x CLI installer doesn't create `/app/var/cache/prod/purifier/` or `/a
 
 Note: the same dirs are also missing on PS 9.1.x (caught during the 0.6.0 doctor smoke). See [HTMLPurifier cache bug](/docs/kb/htmlpurifier-cache-bug) for the full story.
 
-### PS 8.2.x / 9.0.x / 9.1.x — `prestashop:theme:enable` broken
+### PS 8.2.x / 9.0.x / 9.1.x / 9.2.x — `prestashop:theme:enable` broken
 
 Different errors per branch, same outcome (theme activation fails):
 
 - **PS 8.2.x** → `Cache.SerializerPath` error from a cache serializer regression.
 - **PS 9.0.x** → assumed broken (same Symfony branch as 9.1).
-- **PS 9.1.x** → `Cannot build Language context as no languageId has been defined` — the console kernel doesn't initialise the language context before the theme-enable call.
+- **PS 9.1.x / 9.2.x** → `Cannot build Language context as no languageId has been defined` — the console kernel doesn't initialise the language context before the theme-enable call.
 
 **Mitigation in `ps-lando`**: `panda.ts` keeps a `THEME_ENABLE_KNOWN_BROKEN` list of version ranges. For any matching version, the CLI skips the native console attempt and goes directly to:
 

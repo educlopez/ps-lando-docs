@@ -28,7 +28,7 @@ Esta página es el changelog público de la CLI. Las entradas siguen [Keep a Cha
 - **Cosmético: el resumen final "install step errored"** ahora dice "no modules to install" cuando el paso de install se saltó realmente (no falló).
 - **El install de módulos reclasifica vía DB `ps_module.active`.** Los warnings deprecated de `unlink` en PS 9.1 ya no cuentan como fallo si el módulo termina activo en la base de datos.
 
-### Paridad Cinetic Panda
+### Paridad con Panda
 
 Preservada byte-for-byte a través de la nueva costura de prompts: el flujo `-y` con `panda*.zip` + `steasybuilder*` + `steasy_trans_panda*` en cwd auto-selecciona `panda` como tema, auto-marca todos los módulos detectados, activa el preset `panda` incluido por coincidencia de nombre y produce la misma extracción `themes/panda/` + bloque `module_selection` que v0.6.
 
@@ -36,14 +36,14 @@ Preservada byte-for-byte a través de la nueva costura de prompts: el flujo `-y`
 
 | Tema | Resultado |
 |---|---|
-| Panda 2.9.2 (Cinetic) | ✅ Front 200, 55/56 módulos activos |
+| Panda 2.9.2 (SunnyToo) | ✅ Front 200, 55/56 módulos activos |
 | Leo Classic 2025 | ✅ Front 200, deploy genérico |
 | Hummingbird (PS incluido) | ✅ Front 200 |
 | Falcon 3.1.2 | ⚠ Front 500 — tema PS 8.x sobre PS 9.1 (problema del tema, no de la CLI). Ver [theme-compatibility](/docs/kb/theme-compatibility). |
 
 ## [1.0.0-rc.1] — 2026-04-26
 
-> Primer release candidate de v1.0. Se etiqueta tras el merge de PR-5 y captura del baseline smoke de Cinetic Panda. **No promover a `latest` hasta que el smoke gate haya corrido end-to-end contra la fixture de Cinetic Panda.**
+> Primer release candidate de v1.0. Se etiqueta tras el merge de PR-5 y captura del baseline smoke de Panda. **No promover a `latest` hasta que el smoke gate haya corrido end-to-end contra la fixture de Panda.**
 
 ### BREAKING CHANGES
 
@@ -81,7 +81,7 @@ Mira [Migración desde 0.x](/docs/kb/migrating-from-0.x) para una guía paso a p
 - **Shape de detección** — `DetectedZips` generalizado de la forma panda-específica `{ panda, easybuilder, transPanda, otherModules }` a la genérica `{ themes, modules, unknown, warnings }` de `ZipClassification`.
 - **Resolver de deps de módulos** — prioridades INFRA + STBLOG_PARENT salieron de `module-deps.ts` y se metieron en `contributeDepEdges()` del preset panda. El graph de install ahora pliega edges del preset. El flujo Panda queda byte-equivalente a v0.6.
 
-### Paridad Cinetic Panda
+### Paridad con Panda
 
 - El flujo por defecto (`ps-lando create -y` con `panda*.zip` + `steasybuilder*` + `steasy_trans_panda*` zips en cwd, sin flags CLI, sin config) produce la MISMA extracción `themes/panda/`, el MISMO set de módulos `st*` instalados y el MISMO bloque byte-a-byte `module_selection` en `.ps-lando.json` que v0.6.0.
 
